@@ -159,7 +159,7 @@
 
   <section class="hero">
     <h2>Step Into Style</h2>
-    <p>Curated ladies' heels, luxury slides, and everyday sandals. Select your size &amp; color, add to bag, and checkout directly on WhatsApp.</p>
+    <p>Curated ladies' heels, luxury slides, and everyday sandals. Pick your size &amp; color, add to bag, and checkout directly on WhatsApp.</p>
   </section>
 
   <div class="controls">
@@ -207,136 +207,98 @@
   </footer>
 
   <script>
-    // WhatsApp Business Number (Ghana international format without '+')
     const WHATSAPP_NUMBER = "233247958290";
 
-    // Catalog with +30 GHS retail margin applied
     const products = [
       {
-        id: "Z260620",
-        name: "Amitin Bow-Tie Mule Heels",
-        category: "Heels",
-        price: 200,
-        img: "384243.jpg",
+        id: "LV-6599",
+        name: "Monogram Double-Strap Luxury Slides",
+        category: "Slides",
+        price: 250,
+        img: "IMG-20261128-WA0049.jpg",
         sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Polka Black", "Camel Tan", "Red"]
-      },
-      {
-        id: "Z260619",
-        name: "Amitin Polka Dot Slingback Heels",
-        category: "Heels",
-        price: 200,
-        img: "384183.jpg",
-        sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Black/White", "Red/Black", "Brown/Black"]
+        colors: ["Tan", "Sky Blue", "Pink", "Black", "Brown", "White"]
       },
       {
         id: "Z260194",
-        name: "Studded Buckle Stiletto Mules",
+        name: "Amitin Studded Buckle Stiletto Mules",
         category: "Heels",
         price: 200,
-        img: "395350.jpg",
+        img: "IMG-20261128-WA0053.jpg",
         sizes: ["37", "38", "39", "40", "41"],
         colors: ["Black", "Silver", "Gold"]
       },
       {
-        id: "Z250756",
-        name: "Criss-Cross Ankle Strap Stilettos",
-        category: "Heels",
-        price: 200,
-        img: "384222.jpg",
-        sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Black", "White", "Nude Pink"]
-      },
-      {
-        id: "6G2004C",
-        name: "Rhinestone Butterfly Spiral Heels",
-        category: "Heels",
-        price: 180,
-        img: "384231.jpg",
-        sizes: ["36", "37", "38", "39", "40", "41"],
-        colors: ["Silver", "Pink", "Gold", "Black", "Red"]
-      },
-      {
         id: "CC-1022",
-        name: "Crystal Bow Kitten Slingbacks",
+        name: "Crystal Bow Kitten Slingback Heels",
         category: "Heels",
         price: 180,
-        img: "384207.jpg",
+        img: "IMG-20261128-WA0045.jpg",
         sizes: ["36", "37", "38", "39", "40", "41"],
-        colors: ["White", "Pink", "Cream", "Black"]
+        colors: ["Black", "Cream", "Pink", "White"]
       },
       {
-        id: "3G39430",
-        name: "Butterfly Wrap-Around Mid Heels",
-        category: "Heels",
-        price: 160,
-        img: "384192.jpg",
-        sizes: ["36", "37", "38", "39", "40", "41"],
-        colors: ["Cream", "Red", "Brown", "Black"]
-      },
-      {
-        id: "5288#",
-        name: "Wisteria Denim Buckle Slides",
+        id: "ZARA-BF",
+        name: "Zara Rhinestone Butterfly Platform Slides",
         category: "Slides",
         price: 110,
-        img: "384198.jpg",
-        sizes: ["37", "38", "39", "40", "41", "42"],
-        colors: ["Dark Blue", "Navy", "Black"]
+        img: "IMG-20261128-WA0046.jpg",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colors: ["Silver", "Gold", "Black", "Champagne"]
       },
       {
         id: "GC0278C",
-        name: "Frayed Denim Gold-Emblem Slides",
+        name: "Zara Frayed Denim Gold-Emblem Slides",
         category: "Slides",
         price: 110,
-        img: "384261.jpg",
+        img: "IMG-20261128-WA0052.jpg",
         sizes: ["37", "38", "39", "40", "41", "42"],
-        colors: ["Deep Blue", "Black", "Classic Blue", "Light Blue"]
+        colors: ["Dark Denim", "Black", "Classic Blue", "Light Blue"]
       },
       {
-        id: "PLAID-01",
-        name: "Transparent Checkered Flat Slides",
-        category: "Slides",
-        price: 110,
-        img: "384219.jpg",
-        sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Pink Plaid", "Brown Plaid", "Grey Plaid", "Cream Plaid", "Tan Plaid"]
-      },
-      {
-        id: "G3695",
-        name: "Crystal Leaf Gladiators",
+        id: "6S1060C",
+        name: "Floral Rhinestone Flat Sandals",
         category: "Sandals",
         price: 110,
-        img: "384210.jpg",
+        img: "IMG-20261128-WA0050.jpg",
         sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Brown", "Red", "White", "Black", "Gold"]
+        colors: ["Silver", "Red", "Pink", "Black", "Gold"]
+      },
+      {
+        id: "LEAF-SD",
+        name: "Crystal Feather-Leaf Slingback Sandals",
+        category: "Sandals",
+        price: 110,
+        img: "IMG-20261128-WA0047.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Pink", "Black", "Silver", "Gold", "Champagne"]
       },
       {
         id: "M6818",
         name: "Rhinestone T-Strap Slingback Flats",
         category: "Sandals",
         price: 110,
-        img: "395353.jpg",
+        img: "IMG-20261128-WA0054.jpg",
         sizes: ["37", "38", "39", "40", "41"],
         colors: ["Burgundy", "Brown", "Gold", "Black", "Gunmetal", "Champagne"]
       },
       {
-        id: "M6862",
-        name: "Max Studded Fringe Flat Slides",
-        category: "Slides",
-        price: 90,
-        img: "384246.jpg",
-        sizes: ["37", "38", "39", "40", "41"],
-        colors: ["Black", "Light Blue", "Burgundy", "Nude", "Navy"]
-      },
-      {
         id: "M6951",
-        name: "Max Gold-Chain Mesh Slides",
+        name: "Max Gold-Chain Mesh Flat Slides",
         category: "Slides",
         price: 80,
-        img: "384237.jpg",
+        img: "IMG-20261128-WA0051.jpg",
         sizes: ["37", "38", "39", "40", "41"],
         colors: ["Red", "Tan", "Pink", "White", "Black", "Blue"]
+      },
+      {
+        id: "M6896",
+        name: "Max Pleated Strap Flat Slides",
+        category: "Slides",
+        price: 80,
+        img: "IMG-20261128-WA0048.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Brown", "Cream", "White", "Burgundy", "Olive Green", "Black"]
       }
     ];
 
@@ -482,10 +444,8 @@
       window.open(url, "_blank");
     }
 
-    // Initialize
     renderProducts();
     updateCartUI();
   </script>
 </body>
-  </html>
-  
+</html>
