@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe footwear | Heels, Slides &amp; Sandals</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #141414;
+      --muted: #666666;
+      --accent: #111111;
+      --gold: #c59b27;
+      --whatsapp: #25d366;
+      --border: #e5e5e5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: #111111; color: #ffffff;
+      padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .brand h1 { font-size: 1.25rem; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; }
+    .brand span { font-size: 0.72rem; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; display: block; }
+
+    .cart-btn {
+      background: var(--gold); color: #111; border: none;
+      padding: 10px 16px; border-radius: 30px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; transition: transform 0.15s;
+    }
+    .cart-btn:active { transform: scale(0.96); }
+    .badge {
+      background: #111; color: #fff; border-radius: 50%;
+      padding: 2px 7px; font-size: 0.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2418 100%);
+      color: #fff; text-align: center; padding: 36px 20px;
+    }
+    .hero h2 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 700; }
+    .hero p { color: #d4d4d4; font-size: 0.92rem; max-width: 520px; margin: 0 auto; }
+
+    /* Controls */
+    .controls {
+      max-width: 1200px; margin: 20px auto 10px; padding: 0 16px;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn {
+      background: #fff; border: 1px solid var(--border); padding: 8px 16px;
+      border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .filter-btn.active { background: #111; color: #fff; border-color: #111; }
+    .search-box {
+      padding: 9px 14px; border: 1px solid var(--border); border-radius: 20px;
+      font-size: 0.88rem; min-width: 220px; background: #fff;
+    }
+
+    /* Product Grid */
+    .grid {
+      max-width: 1200px; margin: 16px auto 60px; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: var(--card); border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img {
+      width: 100%; height: 250px; object-fit: cover; background: #f2f2f2;
+    }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .code-tag { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 0.5px; }
+    .title { font-size: 1rem; font-weight: 700; margin: 3px 0 6px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #111; margin-bottom: 10px; }
+
+    .selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    select {
+      width: 100%; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 0.82rem; background: #fafafa; color: #111;
+    }
+
+    .add-btn {
+      width: 100%; padding: 11px; background: #111; color: #fff; border: none;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: #333; }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; z-index: 200; justify-content: flex-end;
+    }
+    .overlay.open { display: flex; }
+    .drawer {
+      background: #fff; width: 100%; max-width: 410px; height: 100%;
+      display: flex; flex-direction: column; padding: 20px; overflow-y: auto;
+    }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; margin: 14px 0; }
+    .cart-item {
+      display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .cart-item img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; }
+    .cart-item-info { flex: 1; font-size: 0.85rem; }
+    .cart-item-info strong { display: block; font-size: 0.92rem; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .qty-btn {
+      width: 24px; height: 24px; border: 1px solid var(--border); background: #f5f5f5;
+      border-radius: 4px; cursor: pointer; font-weight: 700;
+    }
+
+    .customer-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .customer-form input {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;
+    }
+    .summary { border-top: 1px solid var(--border); padding-top: 12px; }
+    .summary-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.1rem; margin-bottom: 12px; }
+
+    .checkout-btn {
+      width: 100%; padding: 14px; background: var(--whatsapp); color: #fff;
+      border: none; border-radius: 10px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    .checkout-btn:hover { filter: brightness(0.95); }
+
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Luxe footwear</h1>
+      <span>Heels, Slides &amp; Sandals • Accra</span>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Bag <span class="badge" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h2>Step Into Style</h2>
+    <p>Curated ladies' heels, luxury slides, and everyday sandals. Select your size &amp; color, add to bag, and checkout directly on WhatsApp.</p>
+  </section>
+
+  <div class="controls">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCategory('all', this)">All Footwear</button>
+      <button class="filter-btn" onclick="filterCategory('Heels', this)">Heels</button>
+      <button class="filter-btn" onclick="filterCategory('Slides', this)">Slides</button>
+      <button class="filter-btn" onclick="filterCategory('Sandals', this)">Sandals</button>
+    </div>
+    <input type="text" class="search-box" id="search" placeholder="Search code or style..." oninput="renderProducts()" />
+  </div>
+
+  <main class="grid" id="product-grid"></main>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="cart-overlay" onclick="closeOnOutside(event)">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Your Shopping Bag</h3>
+        <button class="close-btn" onclick="toggleCart()">&times;</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="customer-form">
+        <input type="text" id="cust-name" placeholder="Your Full Name *" required />
+        <input type="text" id="cust-location" placeholder="Delivery Location (e.g., East Legon, UPSA, Madina) *" required />
+      </div>
+
+      <div class="summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-total">GHS 0</span>
+        </div>
+        <p style="font-size: 0.78rem; color: #666; margin-bottom: 10px;">*Delivery fee confirmed upon WhatsApp order confirmation.</p>
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">
+          Checkout on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Luxe footwear. Orders &amp; Inquiries: 0247958290
+  </footer>
+
+  <script>
+    // WhatsApp Business Number (Ghana international format without '+')
+    const WHATSAPP_NUMBER = "233247958290";
+
+    // Catalog with +30 GHS retail margin applied
+    const products = [
+      {
+        id: "Z260620",
+        name: "Amitin Bow-Tie Mule Heels",
+        category: "Heels",
+        price: 200,
+        img: "384243.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Polka Black", "Camel Tan", "Red"]
+      },
+      {
+        id: "Z260619",
+        name: "Amitin Polka Dot Slingback Heels",
+        category: "Heels",
+        price: 200,
+        img: "384183.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Black/White", "Red/Black", "Brown/Black"]
+      },
+      {
+        id: "Z260194",
+        name: "Studded Buckle Stiletto Mules",
+        category: "Heels",
+        price: 200,
+        img: "395350.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Black", "Silver", "Gold"]
+      },
+      {
+        id: "Z250756",
+        name: "Criss-Cross Ankle Strap Stilettos",
+        category: "Heels",
+        price: 200,
+        img: "384222.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Black", "White", "Nude Pink"]
+      },
+      {
+        id: "6G2004C",
+        name: "Rhinestone Butterfly Spiral Heels",
+        category: "Heels",
+        price: 180,
+        img: "384231.jpg",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colors: ["Silver", "Pink", "Gold", "Black", "Red"]
+      },
+      {
+        id: "CC-1022",
+        name: "Crystal Bow Kitten Slingbacks",
+        category: "Heels",
+        price: 180,
+        img: "384207.jpg",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colors: ["White", "Pink", "Cream", "Black"]
+      },
+      {
+        id: "3G39430",
+        name: "Butterfly Wrap-Around Mid Heels",
+        category: "Heels",
+        price: 160,
+        img: "384192.jpg",
+        sizes: ["36", "37", "38", "39", "40", "41"],
+        colors: ["Cream", "Red", "Brown", "Black"]
+      },
+      {
+        id: "5288#",
+        name: "Wisteria Denim Buckle Slides",
+        category: "Slides",
+        price: 110,
+        img: "384198.jpg",
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        colors: ["Dark Blue", "Navy", "Black"]
+      },
+      {
+        id: "GC0278C",
+        name: "Frayed Denim Gold-Emblem Slides",
+        category: "Slides",
+        price: 110,
+        img: "384261.jpg",
+        sizes: ["37", "38", "39", "40", "41", "42"],
+        colors: ["Deep Blue", "Black", "Classic Blue", "Light Blue"]
+      },
+      {
+        id: "PLAID-01",
+        name: "Transparent Checkered Flat Slides",
+        category: "Slides",
+        price: 110,
+        img: "384219.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Pink Plaid", "Brown Plaid", "Grey Plaid", "Cream Plaid", "Tan Plaid"]
+      },
+      {
+        id: "G3695",
+        name: "Crystal Leaf Gladiators",
+        category: "Sandals",
+        price: 110,
+        img: "384210.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Brown", "Red", "White", "Black", "Gold"]
+      },
+      {
+        id: "M6818",
+        name: "Rhinestone T-Strap Slingback Flats",
+        category: "Sandals",
+        price: 110,
+        img: "395353.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Burgundy", "Brown", "Gold", "Black", "Gunmetal", "Champagne"]
+      },
+      {
+        id: "M6862",
+        name: "Max Studded Fringe Flat Slides",
+        category: "Slides",
+        price: 90,
+        img: "384246.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Black", "Light Blue", "Burgundy", "Nude", "Navy"]
+      },
+      {
+        id: "M6951",
+        name: "Max Gold-Chain Mesh Slides",
+        category: "Slides",
+        price: 80,
+        img: "384237.jpg",
+        sizes: ["37", "38", "39", "40", "41"],
+        colors: ["Red", "Tan", "Pink", "White", "Black", "Blue"]
+      }
+    ];
+
+    let currentCategory = "all";
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const query = document.getElementById("search").value.toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.id.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <div class="card-body">
+            <div>
+              <span class="code-tag">CODE: ${p.id} • ${p.category}</span>
+              <h3 class="title">${p.name}</h3>
+              <div class="price">GHS ${p.price}</div>
+            </div>
+            <div>
+              <div class="selectors">
+                <select id="size-${p.id}">
+                  ${p.sizes.map(s => `<option value="${s}">Size ${s}</option>`).join("")}
+                </select>
+                <select id="color-${p.id}">
+                  ${p.colors.map(c => `<option value="${c}">${c}</option>`).join("")}
+                </select>
+              </div>
+              <button class="add-btn" onclick="addToCart('${p.id}')">+ Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      const color = document.getElementById(`color-${id}`).value;
+      const key = `${id}-${size}-${color}`;
+
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, color, key, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(key, delta) {
+      const index = cart.findIndex(item => item.key === key);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = `GHS ${total}`;
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#777; margin-top:40px;">Your shopping bag is empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <strong>${item.name} (${item.id})</strong>
+            <span>Size: ${item.size} | Color: ${item.color}</span><br/>
+            <span>GHS ${item.price * item.qty}</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(forceOpen = null) {
+      const overlay = document.getElementById("cart-overlay");
+      if (forceOpen === true) overlay.classList.add("open");
+      else if (forceOpen === false) overlay.classList.remove("open");
+      else overlay.classList.toggle("open");
+    }
+
+    function closeOnOutside(e) {
+      if (e.target.id === "cart-overlay") toggleCart(false);
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        alert("Please add at least one item to your bag first.");
+        return;
+      }
+      const name = document.getElementById("cust-name").value.trim();
+      const location = document.getElementById("cust-location").value.trim();
+
+      if (!name || !location) {
+        alert("Please enter your Name and Delivery Location before checking out.");
+        return;
+      }
+
+      let message = `*NEW ORDER - LUXE FOOTWEAR*\n\n`;
+      message += `*Customer:* ${name}\n`;
+      message += `*Location:* ${location}\n\n`;
+      message += `*Order Items:*\n`;
+
+      let total = 0;
+      cart.forEach((item, idx) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        message += `${idx + 1}. ${item.name} [${item.id}]\n   • Size: ${item.size} | Color: ${item.color}\n   • Qty: ${item.qty} × GHS ${item.price} = GHS ${sub}\n`;
+      });
+
+      message += `\n*Subtotal:* GHS ${total}\n`;
+      message += `_(Please confirm availability and delivery fee)_`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    // Initialize
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+  </html>
+  
